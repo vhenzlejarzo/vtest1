@@ -1,0 +1,97 @@
+https://www.jumpserver.com/
+https://www.elastic.co/
+https://wazuh.com/
+https://github.com/vhenzlejarzo/vtest1
+https://www.zabbix.com/
+- usage, wattage usage
+- outbound usage
+
+!@wazuh
+root
+C1sc0123
+
+systemctl stop firewalld
+ip addr
+
+208.8.8.143/24
+
+nmap -v 208.8.8.143
+
+!@wazuh gui
+admin
+C1sc0123..
+
+
+AMD
+- intel. amd
+
+aarch
+special processor
+- aws graviton
+
+powershell run
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.12.0-1.msi -OutFile $env:tmp\wazuh-agent; msiexec.exe /i $env:tmp\wazuh-agent /q WAZUH_MANAGER='208.8.8.143' WAZUH_AGENT_GROUP='default' WAZUH_AGENT_NAME='vhenz' 
+
+NET START WazuhSvc
+
+
+
+elastic
+!@elastic
+root
+C1sc0123
+ip addr
+
+!@gui elastic
+http://208.8.8.133:5601
+admin
+C1sc0123
+
+
+!@f1k
+enable
+conf t
+int g1
+no shut
+ip addr dhcp
+end
+sh ip int brief
+
+
+F1K#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+F1K(config)#logging on
+F1K(config)#logging host 208.8.8.133 transport udp port 9001
+F1K(config)#logging trap informational
+F1K(config)#end
+F1K#
+
+config t
+NO ip access-list standard NOPORN
+ip access-list standard NOPORN
+DENY 66.254.0.0 0.0.255.255  log
+deny 161.49.0.0 0.0.255.255  log
+DENY 104.21.0.0 0.0.255.255  log
+DENY 68.235.0.0 0.0.255.255  log
+DENY 104.17.0.0 0.0.255.255  log
+DENY 88.208.0.0 0.0.255.255  log
+DENY 208.77.0.0 0.0.255.255  log
+DENY 172.67.0.0 0.0.255.255  log
+DENY 172.66.0.0 0.0.255.255  log
+DENY 162.159.0.0 0.0.255.255 log
+Permit Any
+Int Gi 1
+ ip access-group NOPORN in
+end
+
+
+F1K(config)#archive 
+F1K(config-archive)#log config
+F1K(config-archive-log-cfg)#logging enable
+F1K(config-archive-log-cfg)#notify syslog
+F1K(config-archive-log-cfg)#
+
+
+
+
+
