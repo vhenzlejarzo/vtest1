@@ -92,6 +92,50 @@ F1K(config-archive-log-cfg)#notify syslog
 F1K(config-archive-log-cfg)#
 
 
+192.168.102.100
 
 
+
+config t
+ip domain-name rivanit.com
+username admin privilege 15 secret pass
+username vhenz privilege 15 secret pass
+crypto key generate rsa
+
+How many bits in the modulus [512]: 2048
+
+ip ssh version 2
+line vty 0 14
+login local
+transport input ssh
+end
+
+
+
+208.8.8.34
+
+208.8.8.148
+
+
+[root@appliance ~]# dnf install net-snmp-utils -y
+
+zabbix
+!@put in for snmpV2 CSR1000V
+conf t
+access-list 10 permit 208.8.8.148
+snmp-server community public RO 10
+end
+
+
+snmpv3
+conf t
+snmp-server group zabbix v3 priv
+snmp-server user admin zabbix v3 auth sha C1sc0123 priv aes 128 C1sc0123
+end
+
+
+Enter configuration commands, one per line.  End with CNTL/Z.
+F1K(config)#access-list 10 permit 208.8.8.148
+F1K(config)#snmp-server community public RO 10
+F1K(config)#end
 
